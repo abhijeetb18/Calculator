@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculator App</title>
+    <style>
+        body 
+		{
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .calculator 
+		{
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .form-group 
+		{
+            margin-bottom: 15px;
+        }
+        label 
+		{
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select 
+		{
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button 
+		{
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+        button:hover 
+		{
+            background-color: #0056b3;
+        }
+        .result 
+		{
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 18px;
+        }
+        .success 
+		{
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error 
+		{
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h1>Calculator App</h1>
+        
+        <form th:action="@{/calculator/calculate}" method="post" th:object="${request}">
+            <div class="form-group">
+                <label for="num1">First Number:</label>
+                <input type="number" id="num1" th:field="*{num1}" step="any" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="operation">Operation:</label>
+                <select id="operation" th:field="*{operation}" required>
+                    <option value="add">Addition (+)</option>
+                    <option value="subtract">Subtraction (-)</option>
+                    <option value="multiply">Multiplication (×)</option>
+                    <option value="divide">Division (÷)</option>
+                    <option value="power">Power (^)</option>
+                    <option value="sqrt">Square Root (√)</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="num2">Second Number (not needed for square root):</label>
+                <input type="number" id="num2" th:field="*{num2}" step="any">
+            </div>
+            
+            <button type="submit">Calculate</button>
+        </form>
+
+        <div th:if="${success != null}" class="result" 
+             th:classappend="${success} ? 'success' : 'error'">
+            <span th:if="${success}">Result: <strong th:text="${result}"></strong></span>
+            <span th:unless="${success}" th:text="${error}"></span>
+        </div>
+    </div>
+</body>
+</html>
